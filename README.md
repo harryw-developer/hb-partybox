@@ -30,6 +30,7 @@ Card pictures are in `public/places`, and `shared/photos.ts` says which card get
 - `npm test` checks the game rules
 - `npm run dev` runs everything on this computer, using the live database
 - `npm run deploy` tests, builds and publishes the site to the `gh-pages` branch, which GitHub Pages serves
+- `npm run deploy:cloudflare` publishes the copy at https://hb-partybox.harry-01f.workers.dev. Both addresses use the same accounts, rooms and game server. Any new address must be added to `SITES` in `server/edge.ts`
 - `node tests/simulate.ts <server address> <file with a host session token> 16` plays a whole game with 16 phones
 
 `.dev.vars` holds the server secret for local use. It is never committed. The live server reads the same secret from Supabase Vault.

@@ -1,7 +1,7 @@
 // The live server: a Supabase Edge Function called "partybox". See README for how it is deployed.
 import { handle, type Env } from './api.ts'
 declare const Deno: { env: { get(k: string): string | undefined }; serve(f: (r: Request) => Response | Promise<Response>): void }
-const URL_ = Deno.env.get('SUPABASE_URL')!, SITES = ['https://harryw-developer.github.io', 'https://hb-partybox.pages.dev']
+const URL_ = Deno.env.get('SUPABASE_URL')!, SITES = ['https://harryw-developer.github.io', 'https://hb-partybox.harry-01f.workers.dev']
 let env: Promise<Env> | null = null
 /** The secret stays in Supabase Vault. Only this function's service role can read it. */
 async function secrets(): Promise<Env> {
