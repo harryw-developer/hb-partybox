@@ -2,7 +2,7 @@
 import { BASE, OUT } from './out.mjs'
 import { existsSync, readFileSync, readdirSync } from 'node:fs'
 const url = process.argv[2], html = readFileSync(OUT + '/index.html', 'utf8')
-const need = [...new Set([...[...html.matchAll(/(?:src|href)="([^"]+)"/g)].map(m => m[1].replace(BASE, '')), 'host/index.html', 'screen/index.html', ...['assets', 'places'].flatMap(d => readdirSync(`${OUT}/${d}`).map(f => `${d}/${f}`))])]
+const need = [...new Set([...[...html.matchAll(/(?:src|href)="([^"]+)"/g)].map(m => m[1].slice(BASE.length)), 'host/index.html', 'screen/index.html', ...['assets', 'places'].flatMap(d => readdirSync(`${OUT}/${d}`).map(f => `${d}/${f}`))])]
 let bad = need.filter(f => !existsSync(`${OUT}/${f}`))
 // GitHub Pages takes up to a couple of minutes to show a new version.
 if (url && !bad.length) for (let i = 0; i < 40; i++) {
