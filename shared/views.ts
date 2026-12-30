@@ -17,13 +17,13 @@ export interface ScreenView extends BaseView { role: 'screen'; mode: ScreenMode;
 export interface PlayerView extends BaseView { role: 'player'; me: Row; ch: string; isReader: boolean; wroteReal: boolean; answer: string | null; draft: string; vote: string | null; overlay: { mode: string; text: string }; nextLabel: string; note?: string; frozen?: boolean; retake?: boolean; photos: 'must' | 'ask' | 'off'; changeAnswer: boolean; changeVote: boolean; playing: boolean }
 
 function base(r: Room, pid: string | null): BaseView {
-  const g = r.game, c = card(r), inRound = ['category', 'read', 'write', 'moderate', 'present', 'vote', 'reveal', 'scores'].includes(r.stage)
+  const hide = r.control.hide, g = r.game, c = card(r), inRound = ['category', 'read', 'write', 'moderate', 'present', 'vote', 'reveal', 'scores'].includes(r.stage)
   const revealed = r.stage === 'scores' || (r.stage === 'reveal' && g!.revealStep >= g!.options.length - 1)
   const reader = !!g && !!pid && g.readerId === pid
   const shownAnswer = c ? tidy(clean(c.answer, g!.settings.family, bad(r)), c.type, g!.settings.tidy) : ''
   const name = (id: string) => r.players[id]?.name ?? '?'
   const rows: Row[] = Object.values(r.players).sort((a, b) => a.joinedAt - b.joinedAt).map(p => ({
-    id: p.id, name: p.name, avatar: p.avatar, photo: p.photo, points: g?.scores[p.id] ?? 0, stars: g ? starsOf(g, p.id) : 0, total: r.totals[p.id] ?? 0, away: p.away,
+    id: p.id, name: p.name, avatar: p.avatar, photo: hide ? undefined : p.photo, points: g?.scores[p.id] ?? 0, stars: g ? starsOf(g, p.id) : 0, total: r.totals[p.id] ?? 0, away: p.away,
     gained: r.stage === 'scores' ? g!.roundPts[p.id] : undefined, stat: r.stage === 'final' || r.stage === 'scores' ? g!.stats[p.id] : undefined,
     done: r.stage === 'write' ? !!g!.answers[p.id] : r.stage === 'vote' ? !!g!.votes[p.id] : false }))
   const showOpts = ['present', 'vote', 'reveal', 'scores'].includes(r.stage)
@@ -44,9 +44,9 @@ function base(r: Room, pid: string | null): BaseView {
     awards: g && (r.stage === 'final' || r.stage === 'scores') ? { bluffs: g.bluffs.map(b => ({ ...b, by: b.by.map(name) })), unanimous: g.unanimous.map(b => ({ ...b, by: b.by.map(name) })), played: g.played } : null,
     card: inRound && c ? { type: c.type, prompt: r.stage === 'category' && !reader ? '' : clean(c.prompt, s!.family, bad(r)), context: r.stage === 'category' && !reader ? undefined : c.context, google: c.source.kind === 'google',
       // On these two the photo or the reviewer's name would hand over the answer, so they wait for the reveal.
-      photo: r.stage === 'category' || (c.type === 'reviewed' && !revealed) ? undefined : c.photo,
-      by: r.stage === 'category' || (c.type === 'write' && !revealed) ? undefined : { name: c.source.author, face: c.source.face, when: c.source.when },
-      ...(revealed ? { answer: shownAnswer, source: { ...c.source, full: undefined } } : reader ? { answer: shownAnswer } : {}) } : null,
+      photo: hide || r.stage === 'category' || (c.type === 'reviewed' && !revealed) ? undefined : c.photo,
+      by: r.stage === 'category' || (c.type === 'write' && !revealed) ? undefined : { name: c.source.author, face: hide ? undefined : c.source.face, when: c.source.when },
+      ...(revealed ? { answer: shownAnswer, source: { ...c.source, full: undefined, ...(hide ? { face: undefined } : {}) } } : reader ? { answer: shownAnswer } : {}) } : null,
     options, revealStep: g?.revealStep ?? -1, reader: g?.readerId ? name(g.readerId) : null, winners: r.stage === 'final' ? g!.winners.map(name) : [],
     maxStars: s?.startStars ?? 5, finishStars: s?.finishStars ?? 1, pointsPerStar: s?.pointsPerStar ?? 5, maxAnswer: s?.maxAnswer ?? 200,
     counts: g ? { answered: writers(r).filter(p => g.answers[p.id]).length, writers: writers(r).length, voted: voters(r).filter(p => g.votes[p.id]).length, voters: pid ? 0 : voters(r).length } : { answered: 0, writers: active(r).length, voted: 0, voters: 0 },

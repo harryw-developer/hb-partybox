@@ -45,8 +45,8 @@ export interface Room {
   devices: { mode: 'auto' | 'eyes' | 'message'; text: string }
   look: Look; control: Control; log: { at: number; who: string; text: string }[]; fx: { n: number; kind: string; text: string }
 }
-export interface Control { photos: 'must' | 'ask' | 'off'; mild: boolean; maxPlayers: number; lateJoin: 'play' | 'watch' | 'no'; speed: number; words: string }
-export const CONTROL: Control = { photos: 'must', mild: true, maxPlayers: 10, lateJoin: 'play', speed: 1, words: '' }
+export interface Control { hide: boolean; photos: 'must' | 'ask' | 'off'; mild: boolean; maxPlayers: number; lateJoin: 'play' | 'watch' | 'no'; speed: number; words: string }
+export const CONTROL: Control = { hide: false, photos: 'must', mild: true, maxPlayers: 10, lateJoin: 'play', speed: 1, words: '' }
 export const FX: [string, string][] = [['drumroll', 'Drum roll'], ['tada', 'Ta-da'], ['applause', 'Applause'], ['airhorn', 'Air horn'], ['boo', 'Boo'], ['crickets', 'Crickets'], ['buzzer', 'Buzzer'], ['ding', 'Ding']]
 
 export const LOOK = {

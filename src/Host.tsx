@@ -129,7 +129,7 @@ function Control({ id, exit, signedOut }: { id: string; exit: () => void; signed
   const joinUrl = `${SITE}?c=${r.code}`
   return <div className="host control">
     <header className="top"><button onClick={exit}>All rooms</button><b className="title">{r.title}</b><button className="codebtn" title="Show the join details" onClick={() => setJoin(true)}><small>{ADDRESS}</small>{r.code}</button><span className="sp" />
-      <span className={'conn ' + (rtOk ? 'on' : 'off')}>{rtOk ? 'Live' : 'Reconnecting'}</span><button aria-pressed={r.locked} onClick={() => run({ type: 'lock', on: !r.locked })}>{r.locked ? 'Unlock room' : 'Lock room'}</button><button className="primary" onClick={openScreen}>Open big screen</button></header>
+      <span className={'conn ' + (rtOk ? 'on' : 'off')}>{rtOk ? 'Live' : 'Reconnecting'}</span><button aria-pressed={r.control.hide} title="Hides or shows every photo on all screens straight away: faces, places and Google pictures" onClick={() => run({ type: 'control', patch: { hide: !r.control.hide } })}>{r.control.hide ? 'Show photos' : 'Hide photos'}</button><button aria-pressed={r.locked} onClick={() => run({ type: 'lock', on: !r.locked })}>{r.locked ? 'Unlock room' : 'Lock room'}</button><button className="primary" onClick={openScreen}>Open big screen</button></header>
     <aside className="left"><PlaylistPane r={r} run={run} setItems={setItems} lib={lib} refresh={refresh} toast={toast} openSettings={() => setTab('Settings')} /></aside>
     <main className="centre">
       <div className="preview"><Scaled w={1280} h={720} fit={400}><BigScreen view={view.screen} /></Scaled></div>

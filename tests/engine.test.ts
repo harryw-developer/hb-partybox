@@ -189,3 +189,11 @@ test('every starter card is playable and has its photo', () => {
   assert.ok(DECK.length > 300); assert.equal(new Set(DECK.map(c => c.id)).size, DECK.length)
   for (const c of DECK) { assert.ok(c.prompt && c.answer && c.answer.length <= 200, c.id); assert.equal(c.type === 'blank', c.prompt.includes('____'), c.id); if (c.photo) assert.ok(existsSync('public' + c.photo), c.photo) }
 })
+
+test('hide photos removes every picture from every screen, and brings them back', () => {
+  let { r, ids } = toWrite(); r.players[ids[0]!]!.photo = 'PLAYERPIC'; const c = r.game!.queue[0]!; c.photo = '/places/PLACEPIC.jpg'; c.source.face = 'FACEPIC'
+  const all = () => JSON.stringify([screenView(r), ...ids.map(i => playerView(r, i))]), pics = /PLAYERPIC|PLACEPIC|FACEPIC/
+  assert.match(all(), pics); r = h(r, { type: 'control', patch: { hide: true } })
+  for (let i = 0; r.stage !== 'final' && i < 60; i++) { assert.doesNotMatch(all(), pics, r.stage); r = h(r, { type: 'next' }) }
+  assert.doesNotMatch(all(), pics); r = h(r, { type: 'control', patch: { hide: false } }); assert.match(all(), /PLAYERPIC/)
+})
