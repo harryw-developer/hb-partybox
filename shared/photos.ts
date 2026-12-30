@@ -220,7 +220,7 @@ plumber: A plumber
 fortune: A psychic
 paint: A decorating firm`)
 /** Cards that name something better than the place does. */
-const WORDS: [RegExp, string][] = [[/penguin/, 'penguin'], [/monkey/, 'monkey'], [/pony/, 'pony'], [/log flume/, 'logflume'], [/^The haunted house/, 'haunted'], [/seagull/, 'gull'], [/A gull took/, 'gull'], [/suitcase|luggage/, 'luggage'], [/the cat and/, 'cat'], [/^The gym was/, 'treadmill'], [/^The breakfast was/, 'breakfast'], [/lasagne/, 'lasagne'], [/^(The|My) soup/, 'soup'], [/bread roll/, 'breadroll']]
+const WORDS: [RegExp, string][] = [[/penguin/, 'penguin'], [/monkey/, 'monkey'], [/pony/, 'pony'], [/log flume/, 'logflume'], [/^The haunted house/, 'haunted'], [/seagull/, 'gull'], [/A gull took/, 'gull'], [/suitcase|luggage/, 'luggage'], [/the cat and/, 'cat'], [/^The gym was/, 'treadmill'], [/^The breakfast was/, 'breakfast'], [/lasagne/, 'lasagne'], [/^(The|My) soup/, 'soup']]
 
 export const photoFor = (type: CardType, c: { prompt: string; answer: string; context?: string }) => {
   const slug = type === 'reviewed' ? ANSWER.get(c.answer) : type === 'write' ? THING.get(c.prompt) : WORDS.find(([w]) => w.test(c.prompt))?.[1] ?? PLACE.get(c.context ?? '')
