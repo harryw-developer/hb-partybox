@@ -5,7 +5,7 @@ import { hostView, playerView, screenView } from '../shared/views.ts'
 import { parsePlaces, parseReviews } from '../shared/google.ts'
 
 export interface Env { SUPABASE_URL: string; SUPABASE_KEY: string; GATEWAY_SECRET: string; SETUP_CODE?: string }
-class Http extends Error { constructor(public status: number, m: string) { super(m) } }
+class Http extends Error { status: number; constructor(status: number, m: string) { super(m); this.status = status } }
 const enc = new TextEncoder()
 const hex = (b: ArrayBuffer | Uint8Array) => Array.from(b instanceof Uint8Array ? b : new Uint8Array(b), x => x.toString(16).padStart(2, '0')).join('')
 const unhex = (s: string) => new Uint8Array((s.match(/../g) ?? []).map(x => parseInt(x, 16)))
