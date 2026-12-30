@@ -1,0 +1,29 @@
+{
+  "name": "hb-partybox",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "npm run build && node scripts/dev.mjs",
+    "build": "tsc --noEmit && vite build && node scripts/pages.mjs && node scripts/check.mjs",
+    "test": "node --test tests/*.test.ts",
+    "deploy": "npm test && npm run build && node scripts/pages.mjs publish && node scripts/check.mjs https://harryw-developer.github.io/hb-partybox/"
+  },
+  "dependencies": {
+    "@fontsource-variable/outfit": "^6.0.0",
+    "@fontsource/bowlby-one": "^6.0.0",
+    "@fontsource/gochi-hand": "^6.0.0",
+    "@supabase/realtime-js": "^2.121.0",
+    "qrcode": "^1.5.4",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@types/qrcode": "^1.5.6",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.4.0",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6"
+  }
+}

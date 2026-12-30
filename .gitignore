@@ -1,0 +1,7 @@
+node_modules
+dist
+.wrangler
+.dev.vars
+SETUP-CODE.txt
+.DS_Store
+.claude
