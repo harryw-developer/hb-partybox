@@ -23,7 +23,7 @@ Rooms delete themselves 24 hours after last use, along with any reviews lined up
 
 Players take a photo when they join (the host can make this optional or turn it off in the Room tab). Photos are shrunk on the phone, kept in `partybox.photos`, and deleted when the host closes the room, removes the player or asks for a new one. Rooms left open are cleared, photos included, the next time a host opens the home page after 24 hours.
 
-Card pictures in `public/places` are public domain or CC0. Sources are in `CREDITS.txt`. Real reviews show the place and reviewer pictures straight from Google.
+Card pictures are in `public/places`, and `shared/photos.ts` says which card gets which picture. Sources and licences are in `CREDITS.txt`. Real reviews show the place and reviewer pictures straight from Google. The host's Hide photos button removes every picture from every screen until it is pressed again.
 
 ## Commands
 

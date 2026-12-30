@@ -1,4 +1,5 @@
 import { BLANK, MANAGER, REVIEWED, WRITE } from './deck2.ts'
+import { photoFor } from './photos.ts'
 import type { Card, CardType } from './types.ts'
 // Starter deck: written for Partybox in the style of one-star reviews. These are NOT quotes from real people.
 // Real ones come from the Google reviews tab or the host's own cards.
@@ -78,21 +79,11 @@ const d: Record<CardType, [string, string, string?][]> = {
   ],
 }
 const more: Record<CardType, string> = { reviewed: REVIEWED, blank: BLANK, write: WRITE, manager: MANAGER }
-/** Pictures we have in public/places. Cards about anywhere else simply show no photo. */
-const HAVE = new Set('beach burger cafe campsite caravan chippy curry guesthouse hotel pizza pool restaurant pub spa cathedral'.split(' ')), SAME: Record<string, string> = { donkey: 'beach', buffet: 'restaurant' }
-const photo = (k?: string) => { const n = k && (SAME[k] ?? k); return n && HAVE.has(n) ? `/places/${n}.jpg` : undefined }
-/** Photos for the first batch of cards, by position. */
-const pics: Partial<Record<CardType, Record<number, string>>> = {
-  reviewed: { 2: 'beach', 4: 'themepark', 6: 'lighthouse', 9: 'library', 13: 'maze', 15: 'zoo' },
-  blank: { 0: 'hotel', 1: 'restaurant', 2: 'taxi', 3: 'hair', 4: 'restaurant', 5: 'cafe', 6: 'caravan', 7: 'pub', 8: 'dentist', 9: 'guesthouse', 12: 'pizza', 13: 'spa', 17: 'gym', 19: 'museum' },
-  write: { 3: 'stonehenge' },
-  manager: { 0: 'restaurant', 1: 'hotel', 2: 'burger', 3: 'hair', 4: 'bouncy', 5: 'golf', 6: 'haunted', 7: 'pool', 8: 'restaurant', 9: 'taxi' },
-}
 // Invented reviewers, so a starter card looks like any other review on screen.
 const FIRST = 'Brenda,Keith,Janice,Colin,Maureen,Trevor,Sheila,Nigel,Denise,Barry,Pauline,Graham,Lorraine,Derek,Yvonne,Clive,Beryl,Roger,Glenda,Malcolm,Tina,Dougie,Hilary,Norman,Bev,Gordon,Wendy,Len,Carole,Vince'.split(','), LAST = 'ABCDFGHJLMPRSTW'
 const WHEN = ['a week ago', '3 weeks ago', 'a month ago', '4 months ago', 'a year ago', '2 years ago', '6 years ago']
 export const DECK: Card[] = (Object.keys(d) as CardType[]).flatMap(type => {
-  const old = d[type].map(([prompt, answer, context], i) => ({ prompt, answer, context, photo: pics[type]?.[i] }))
-  const add = more[type].trim().split('\n').map(l => { const x = l.split('|'); return type === 'reviewed' || type === 'write' ? { prompt: x[0]!, answer: x[1]!, context: undefined, photo: x[2] } : { prompt: x[0]!, answer: x[1]!, context: x[2], photo: x[3] } })
-  return [...old, ...add].map((c, i): Card => { const n = i * 7 + type.length * 11; return { id: `s-${type}-${i}`, type, prompt: c.prompt, answer: c.answer, context: c.context, photo: photo(c.photo), source: { kind: 'original', author: `${FIRST[n % FIRST.length]} ${LAST[(n * 3 + i) % LAST.length]}`, when: WHEN[n % WHEN.length], stars: 1 } } })
+  const old = d[type].map(([prompt, answer, context]) => ({ prompt, answer, context }))
+  const add = more[type].trim().split('\n').map(l => { const x = l.split('|'); return type === 'reviewed' || type === 'write' ? { prompt: x[0]!, answer: x[1]!, context: undefined } : { prompt: x[0]!, answer: x[1]!, context: x[2] } })
+  return [...old, ...add].map((c, i): Card => { const n = i * 7 + type.length * 11; return { id: `s-${type}-${i}`, type, prompt: c.prompt, answer: c.answer, context: c.context, photo: photoFor(type, c), source: { kind: 'original', author: `${FIRST[n % FIRST.length]} ${LAST[(n * 3 + i) % LAST.length]}`, when: WHEN[n % WHEN.length], stars: 1 } } })
 })
